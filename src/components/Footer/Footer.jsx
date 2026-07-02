@@ -7,9 +7,9 @@ const SOCIAL_LINKS = [
     href: CAFE_INFO.instagram,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-        <circle cx="12" cy="12" r="4"/>
-        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
       </svg>
     ),
   },
@@ -18,8 +18,8 @@ const SOCIAL_LINKS = [
     href: CAFE_INFO.googleMaps,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-        <circle cx="12" cy="9" r="2.5"/>
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+        <circle cx="12" cy="9" r="2.5" />
       </svg>
     ),
   },
@@ -110,7 +110,7 @@ export default function Footer() {
           © {year} La Colibrí Café · Lince, Lima, Peru
         </p>
         <p className="footer__built">
-          Sitio crafted with ☕ + 🐦 by Antigravity Studio
+          Sitio crafted with ☕ by <a target='_blank' href="https://www.kachakaran.me">Kacha Karan</a>
         </p>
       </div>
     </footer>

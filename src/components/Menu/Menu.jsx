@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { useGesture } from '@use-gesture/react';
-import { MENU_ITEMS, MENU_CATEGORIES, FEATURED_ITEMS } from '../../data/menu';
+import { MENU_ITEMS, MENU_CATEGORIES, FEATURED_ITEMS, FULL_MENU } from '../../data/menu';
 import coldBrewImg from '../../assets/cold_brew.png';
 import empanadasImg from '../../assets/empanadas.png';
 import chocolateCakeImg from '../../assets/chocolate_cake.png';
@@ -40,15 +40,15 @@ function CoffeeScene() {
           18 horas de infusión, notas cítricas naturales, zero amargura.
         </p>
         <p className="menu-scene__ticker">
-          Origen único · Tostado en casa · Servido frío · Solo S/18
+          Origen único · Tostado en casa · Servido frío · Solo S/16
         </p>
         <motion.a
-          href="#menu-grid"
+          href="#full-menu"
           className="menu-scene__cta"
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
         >
-          Ver todo el menú de café
+          Ver todo el menú
         </motion.a>
       </div>
     </div>
@@ -63,9 +63,9 @@ function EmpanadaScene() {
   const [dragX, setDragX] = useState(0);
 
   const cards = [
-    { id: 1, name: 'Empanada de Res', price: 'S/12', img: empanadasImg, filling: 'Carne de res especiada + papas + aceitunas' },
-    { id: 2, name: 'Empanada de Pollo', price: 'S/12', img: empanadasImg, filling: 'Pollo desmenuzado + ají amarillo + queso fresco' },
-    { id: 3, name: 'Empanada de Espinaca', price: 'S/12', img: empanadasImg, filling: 'Espinaca salteada + queso ricotta + nuez moscada' },
+    { id: 1, name: 'Empanada Capresse', price: 'S/12.50', img: empanadasImg, filling: 'Tomate, albahaca y queso Mozzarella' },
+    { id: 2, name: 'Empanada de Aceituna', price: 'S/12.50', img: empanadasImg, filling: 'Aceituna Botija y queso Paria' },
+    { id: 3, name: 'Empanada Carne de Soya', price: 'S/12.50', img: empanadasImg, filling: 'Carne de soya con aderezo criollo de ají amarillo' },
   ];
 
   const bind = useGesture({
@@ -78,7 +78,7 @@ function EmpanadaScene() {
         <span className="section-label">Hecho en casa</span>
         <h3 className="menu-scene__title">Las Empanadas</h3>
         <p className="menu-scene__desc">
-          Masa artesanal, horneadas cada mañana. Relleno generoso. 
+          Masa artesanal, horneadas cada mañana. Relleno generoso.
           La gente vuelve por ellas — eso lo dice todo.
         </p>
       </div>
@@ -103,7 +103,6 @@ function EmpanadaScene() {
             >
               <div className="empanada-card__img-wrap">
                 <img src={card.img} alt={card.name} className="empanada-card__img" />
-                {/* Steam wisps on hover */}
                 <AnimatePresence>
                   {hoveredCard === card.id && (
                     <motion.div
@@ -158,7 +157,7 @@ function CakeScene() {
           Hecha en casa con cacao oscuro peruano. Capas de ganache, fudge suave,
           y el balance perfecto entre rico e irresistible. La gente vuela de regreso por esto.
         </p>
-        <div className="menu-scene__price-badge">S/16 · Por porción</div>
+        <div className="menu-scene__price-badge">S/18 · Por porción</div>
       </div>
     </div>
   );
@@ -195,83 +194,190 @@ function AvocadoScene() {
   );
 }
 
-/* ── Full Menu Grid ──────────────────────────────────────────── */
-function MenuGrid() {
-  const [activeCategory, setActiveCategory] = useState('Todo');
-  const filteredItems = activeCategory === 'Todo'
-    ? MENU_ITEMS
-    : MENU_ITEMS.filter(item => item.category === activeCategory);
+/* ── Full Menu: individual item row ──────────────────────────── */
+function MenuItem({ item, index }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-5%' });
 
   return (
-    <div id="menu-grid" className="menu-grid-section">
+    <motion.div
+      ref={ref}
+      className="fm-item"
+      initial={{ opacity: 0, y: 16 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: index * 0.04, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="fm-item__main">
+        <span className="fm-item__name">{item.name}</span>
+        {item.description && (
+          <span className="fm-item__desc">{item.description}</span>
+        )}
+        {item.addon && (
+          <span className="fm-item__addon">{item.addon}</span>
+        )}
+      </div>
+      <span className="fm-item__dots" aria-hidden="true" />
+      <span className="fm-item__price">{item.price}</span>
+    </motion.div>
+  );
+}
+
+/* ── Full Menu: one category section ─────────────────────────── */
+function MenuSection({ section, index }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-5%' });
+
+  return (
+    <motion.div
+      ref={ref}
+      className={`fm-section fm-section--${section.columns === 2 ? 'two-col' : 'one-col'}`}
+      initial={{ opacity: 0 }}
+      animate={isInView ? { opacity: 1 } : {}}
+      transition={{ duration: 0.6, delay: 0.1 }}
+    >
+      {/* Section header */}
+      <div className="fm-section__header">
+        <span className="fm-section__icon" aria-hidden="true">{section.icon}</span>
+        <h3 className="fm-section__title">{section.category}</h3>
+        <div className="fm-section__line" />
+      </div>
+
+      {/* Items */}
+      <div className={`fm-items${section.columns === 2 ? ' fm-items--two-col' : ''}`}>
+        {section.items.map((item, i) => (
+          <MenuItem key={`${section.id}-${i}`} item={item} index={i} />
+        ))}
+      </div>
+
+      {/* Add-ons note */}
+      {section.addons && (
+        <div className="fm-addons">
+          <span className="fm-addons__label">Adicionales:</span>
+          {section.addons.map((a, i) => (
+            <span key={i} className="fm-addons__item">
+              <span className="fm-addons__name">{a.label}</span>
+              <span className="fm-addons__price">{a.price}</span>
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Fun fact callout */}
+      {section.funFact && (
+        <div className="fm-funfact">
+          <span className="fm-funfact__icon">☁</span>
+          <p className="fm-funfact__text">{section.funFact}</p>
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
+/* ── Full Menu Layout ─────────────────────────────────────────── */
+function FullMenu() {
+  const [activeTab, setActiveTab] = useState('all');
+  const tabsRef = useRef(null);
+
+  const tabs = [
+    { id: 'all', label: 'Todo el Menú' },
+    { id: 'cafe-caliente', label: 'Café Caliente' },
+    { id: 'cafe-helado', label: 'Café Helado' },
+    { id: 'bebidas-calientes', label: 'Sin Café' },
+    { id: 'bebidas-frias', label: 'Batidos & Fríos' },
+    { id: 'infusiones', label: 'Infusiones' },
+    { id: 'panaderia', label: 'Panadería' },
+    { id: 'empanadas', label: 'Empanadas' },
+    { id: 'bolleria', label: 'Bollería' },
+    { id: 'postres', label: 'Postres' },
+  ];
+
+  const visibleSections = activeTab === 'all'
+    ? FULL_MENU
+    : FULL_MENU.filter(s => s.id === activeTab);
+
+  return (
+    <div id="full-menu" className="full-menu">
       <div className="container">
-        <div className="menu-grid__header">
-          <span className="section-label">Menú completo</span>
-          <h2 className="menu-grid__title">Tastes Worth Chasing</h2>
-          <p className="menu-grid__subtitle">
-            La mayoría de los vuelos aterrizan entre <strong>S/20–40</strong> por persona.
-          </p>
+
+        {/* Header */}
+        <div className="full-menu__header">
+          <motion.span
+            className="section-label"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            Menú completo
+          </motion.span>
+          <motion.h2
+            className="full-menu__title"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            Todos nuestros sabores
+          </motion.h2>
+          <motion.p
+            className="full-menu__subtitle"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            Precios incluyen IGV · Leche vegetal <strong>+S/3.00</strong>
+          </motion.p>
         </div>
 
-        {/* Filter pills */}
-        <div className="menu-filter" role="tablist" aria-label="Filtrar menú por categoría">
-          {MENU_CATEGORIES.map(cat => (
+        {/* Tab bar */}
+        <div className="full-menu__tabs" ref={tabsRef} role="tablist" aria-label="Categorías del menú">
+          {tabs.map(tab => (
             <motion.button
-              key={cat}
+              key={tab.id}
               role="tab"
-              aria-selected={activeCategory === cat}
-              className={`menu-filter__pill ${activeCategory === cat ? 'menu-filter__pill--active' : ''}`}
-              onClick={() => setActiveCategory(cat)}
+              aria-selected={activeTab === tab.id}
+              className={`full-menu__tab ${activeTab === tab.id ? 'full-menu__tab--active' : ''}`}
+              onClick={() => setActiveTab(tab.id)}
               whileTap={{ scale: 0.95 }}
-              layout
             >
-              {cat}
-              {activeCategory === cat && (
-                <motion.div className="menu-filter__indicator" layoutId="filterIndicator" />
+              {tab.label}
+              {activeTab === tab.id && (
+                <motion.div
+                  className="full-menu__tab-indicator"
+                  layoutId="tabIndicator"
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                />
               )}
             </motion.button>
           ))}
         </div>
 
-        {/* Items grid */}
-        <motion.div className="menu-grid" layout>
-          <AnimatePresence mode="popLayout">
-            {filteredItems.map((item, i) => (
-              <motion.div
-                key={item.id}
-                className="menu-item-card"
-                layout
-                initial={{ opacity: 0, rotateY: -20, scale: 0.9 }}
-                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
-                exit={{ opacity: 0, rotateY: 20, scale: 0.9 }}
-                transition={{ delay: i * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -6 }}
-              >
-                {item.image && (
-                  <div className="menu-item-card__img-wrap">
-                    <img src={item.image} alt={item.name} className="menu-item-card__img" loading="lazy" />
-                    {item.tag && (
-                      <span className="menu-item-card__tag">{item.tag}</span>
-                    )}
-                  </div>
-                )}
-                {!item.image && item.tag && (
-                  <div className="menu-item-card__no-img">
-                    <span className="menu-item-card__tag menu-item-card__tag--inline">{item.tag}</span>
-                  </div>
-                )}
-                <div className="menu-item-card__content">
-                  <div className="menu-item-card__top">
-                    <h4 className="menu-item-card__name">{item.name}</h4>
-                    <span className="menu-item-card__price">{item.price}</span>
-                  </div>
-                  <p className="menu-item-card__desc">{item.description}</p>
-                  <span className="menu-item-card__category">{item.category}</span>
-                </div>
-              </motion.div>
+        {/* Menu sections */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            className="full-menu__sections"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {visibleSections.map((section, i) => (
+              <MenuSection key={section.id} section={section} index={i} />
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Footer note */}
+        <div className="full-menu__footer">
+          <p className="full-menu__footer-text">
+            <span className="full-menu__footer-brand">Gente Café · Gente Amigable.</span>
+            <br />
+            Horario: martes a sábado 9am – 9pm · domingo 9am – 5pm
+          </p>
+        </div>
+
       </div>
     </div>
   );
@@ -308,7 +414,7 @@ export default function Menu() {
       <EmpanadaScene />
       <CakeScene />
       <AvocadoScene />
-      <MenuGrid />
+      <FullMenu />
     </section>
   );
 }
