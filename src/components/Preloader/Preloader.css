@@ -1,0 +1,107 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--color-espresso);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  z-index: var(--z-preloader);
+  overflow: hidden;
+}
+
+.preloader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #2d1200 0%, #0d0500 70%);
+}
+
+.preloader__bird {
+  position: relative;
+  z-index: 2;
+}
+
+.preloader__hummingbird {
+  width: 100px;
+  height: 85px;
+  filter: drop-shadow(0 0 20px rgba(200, 151, 58, 0.6));
+}
+
+/* Wing flap animation */
+.wing {
+  transform-origin: center;
+  animation: wingFlap 0.18s ease-in-out infinite alternate;
+}
+
+.wing-left {
+  transform-origin: 42px 35px;
+  animation-name: wingFlapLeft;
+}
+
+.wing-right {
+  transform-origin: 78px 35px;
+  animation-name: wingFlapRight;
+}
+
+@keyframes wingFlapLeft {
+  from { transform: scaleY(1) rotate(-10deg); opacity: 0.5; }
+  to   { transform: scaleY(0.3) rotate(20deg); opacity: 0.8; }
+}
+
+@keyframes wingFlapRight {
+  from { transform: scaleY(1) rotate(10deg); opacity: 0.5; }
+  to   { transform: scaleY(0.3) rotate(-20deg); opacity: 0.8; }
+}
+
+.preloader__cup-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.preloader__cup {
+  width: 80px;
+  height: 88px;
+  filter: drop-shadow(0 4px 20px rgba(200, 151, 58, 0.3));
+}
+
+/* Steam animation */
+.steam {
+  animation: steamRise 1.8s ease-in-out infinite;
+}
+.steam-2 { animation-delay: 0.6s; }
+.steam-3 { animation-delay: 1.2s; }
+
+@keyframes steamRise {
+  0%   { opacity: 0; transform: translateY(0) scaleX(1); }
+  50%  { opacity: 0.6; transform: translateY(-5px) scaleX(1.2); }
+  100% { opacity: 0; transform: translateY(-12px) scaleX(0.8); }
+}
+
+.preloader__brand {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.preloader__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--color-cream);
+  letter-spacing: 0.06em;
+}
+
+.preloader__tagline {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  opacity: 0.7;
+  margin-top: 0.4rem;
+}

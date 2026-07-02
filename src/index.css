@@ -1,111 +1,222 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/* ============================================================
+   LA COLIBRÍ CAFÉ — Design System
+   Global styles, CSS custom properties, typography, cursor
+   ============================================================ */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+/* ── Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: none;
 }
 
 body {
-  margin: 0;
+  background-color: var(--color-espresso);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* ── CSS Custom Properties ─────────────────────────────────── */
+:root {
+  /* ─ ACT I: Warm Espresso Browns + Gold ─ */
+  --color-espresso:       #0d0500;
+  --color-espresso-dark:  #1a0a00;
+  --color-espresso-mid:   #2d1200;
+  --color-espresso-rich:  #3d1c00;
+  --color-mahogany:       #5c2a00;
+  --color-caramel:        #8b4513;
+  --color-gold:           #c8973a;
+  --color-gold-light:     #e8b96a;
+  --color-amber:          #f0c060;
+  --color-cream:          #f5e6c8;
+  --color-cream-soft:     #fdf5e4;
+
+  /* ─ ACT II: Food Colors + Rainbow ─ */
+  --color-forest:         #2d4a1e;
+  --color-sage:           #6a8f5c;
+  --color-terracotta:     #c04826;
+  --color-coral:          #e85d26;
+  --color-rust:           #b34120;
+
+  /* ─ ACT III: Dusk Blue / Amber Sunset ─ */
+  --color-dusk:           #0d1b2a;
+  --color-midnight:       #091219;
+  --color-sunset-amber:   #e8a420;
+  --color-sunset-coral:   #ff7043;
+
+  /* ─ Typography ─ */
+  --font-display:  'Cormorant Garamond', Georgia, serif;
+  --font-body:     'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script:   'Dancing Script', cursive;
+
+  /* ─ Easing ─ (Hummingbird curves) ─ */
+  --ease-soft-land:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-wingbeat:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-dart:         cubic-bezier(0.7, 0, 0.3, 1);
+
+  /* ─ Spacing ─ */
+  --section-padding:   clamp(4rem, 10vw, 8rem);
+  --container-max:     1280px;
+  --container-pad:     clamp(1.5rem, 5vw, 4rem);
+
+  /* ─ Z-index layers ─ */
+  --z-base:      1;
+  --z-card:      10;
+  --z-nav:       100;
+  --z-cursor:    999;
+  --z-preloader: 9999;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
+/* ── Typography Scale ───────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
   font-weight: 500;
-  color: var(--text-h);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
+h1 { font-size: clamp(3rem, 8vw, 7rem); }
+h2 { font-size: clamp(2rem, 5vw, 4rem); }
+h3 { font-size: clamp(1.4rem, 3vw, 2.2rem); }
+h4 { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+
 p {
-  margin: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 300;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Custom Cursor ──────────────────────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 8px; height: 8px;
+  background: var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s var(--ease-soft-land),
+              width 0.25s var(--ease-soft-land),
+              height 0.25s var(--ease-soft-land),
+              background 0.2s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s var(--ease-soft-land),
+              width 0.3s var(--ease-wingbeat),
+              height 0.3s var(--ease-wingbeat),
+              opacity 0.2s ease;
+  opacity: 0.6;
+}
+
+.cursor-dot.hovered {
+  width: 0px; height: 0px;
+  opacity: 0;
+}
+
+.cursor-ring.hovered {
+  width: 60px; height: 60px;
+  opacity: 0.8;
+  border-color: var(--color-amber);
+}
+
+/* Hide custom cursor on touch devices */
+@media (hover: none) {
+  .cursor-dot, .cursor-ring { display: none; }
+  html { cursor: auto; }
+}
+
+/* ── Utility Classes ────────────────────────────────────────── */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  opacity: 0.8;
+}
+
+.script-accent {
+  font-family: var(--font-script);
+  color: var(--color-gold);
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-espresso-dark); }
+::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 2px; }
+
+/* ── Selection ──────────────────────────────────────────────── */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+/* ── Focus visible ──────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ── Skip link for accessibility ───────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--color-gold);
+  color: var(--color-espresso);
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 4px 4px;
+  font-weight: 600;
+  z-index: calc(var(--z-cursor) + 1);
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

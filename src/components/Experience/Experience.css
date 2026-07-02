@@ -1,0 +1,200 @@
+.experience {
+  background: linear-gradient(160deg, var(--color-espresso-dark) 0%, var(--color-espresso-mid) 50%, var(--color-espresso-dark) 100%);
+  padding: var(--section-padding) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.experience__motif {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.experience__motif svg {
+  width: 100%;
+}
+
+.experience__header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.experience__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--color-cream);
+  margin-top: 0.75rem;
+  line-height: 1.1;
+}
+
+.experience__title-em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.experience__desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  color: rgba(245, 230, 200, 0.65);
+  max-width: 550px;
+  margin: 1rem auto 0;
+  line-height: 1.75;
+}
+
+/* ── Flip Cards ───────────────────────────────────────────────── */
+.experience__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+  perspective: 1000px;
+}
+
+.exp-card {
+  height: 220px;
+  cursor: pointer;
+}
+
+.exp-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease-soft-land);
+}
+
+.exp-card__inner--flipped {
+  transform: rotateY(180deg);
+}
+
+.exp-card__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid rgba(200,151,58,0.15);
+}
+
+.exp-card__face--front {
+  background: rgba(45, 25, 10, 0.7);
+}
+
+.exp-card__face--back {
+  background: rgba(200, 151, 58, 0.12);
+  border-color: rgba(200, 151, 58, 0.3);
+  transform: rotateY(180deg);
+}
+
+.exp-card__icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.exp-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--color-cream);
+}
+
+.exp-card__hint {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  color: rgba(245, 230, 200, 0.35);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.75rem;
+}
+
+.exp-card__back-text {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: rgba(245, 230, 200, 0.85);
+  line-height: 1.65;
+  margin-top: 0.5rem;
+}
+
+/* ── Quotes ───────────────────────────────────────────────────── */
+.exp-quotes {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.exp-quote {
+  padding: 2.5rem 2rem;
+  background: rgba(45, 20, 5, 0.5);
+  border-radius: 16px;
+  border: 1px solid rgba(200,151,58,0.1);
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-quote__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-cream);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.exp-quote__author {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--color-gold);
+  opacity: 0.8;
+}
+
+.exp-quotes__dots {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.exp-quotes__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(200,151,58,0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  padding: 0;
+}
+
+.exp-quotes__dot--active {
+  background: var(--color-gold);
+  width: 20px;
+  border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .experience__cards {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .exp-card { height: 180px; }
+}

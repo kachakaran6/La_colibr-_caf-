@@ -1,0 +1,213 @@
+.story {
+  background: var(--color-espresso-dark);
+  padding: var(--section-padding) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.story::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(200,151,58,0.3), transparent);
+}
+
+.story__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+/* Text column */
+.story__text-col {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.story__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--color-cream);
+  margin-top: 0.75rem;
+  line-height: 1.1;
+}
+
+.story__heading-em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+/* Text beats */
+.story__beats {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.story__beat {
+  padding-left: 1.5rem;
+  border-left: 2px solid rgba(200, 151, 58, 0.25);
+  transition: border-color 0.3s ease;
+}
+
+.story__beat:hover {
+  border-left-color: var(--color-gold);
+}
+
+.story__beat--pride {
+  border-left-color: rgba(150, 100, 255, 0.4);
+}
+
+.story__beat-eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.story__beat-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 500;
+  color: var(--color-cream);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.story__pride-flag {
+  margin-left: 0.5rem;
+}
+
+.story__beat-body {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: rgba(245, 230, 200, 0.65);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* Owner quote */
+.story__quote {
+  position: relative;
+  padding: 2rem 2rem 2rem 3rem;
+  background: rgba(200, 151, 58, 0.06);
+  border-radius: 12px;
+  border: 1px solid rgba(200, 151, 58, 0.15);
+}
+
+.story__quote-mark {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--color-gold);
+  opacity: 0.3;
+  position: absolute;
+  top: -0.5rem;
+  left: 1.2rem;
+  line-height: 1;
+}
+
+.story__quote-text {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  color: var(--color-cream);
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+.story__quote-footer {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+
+.story__quote-author {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-gold);
+}
+
+.story__quote-context {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: rgba(245, 230, 200, 0.45);
+  margin-top: 0.2rem;
+  font-style: italic;
+}
+
+/* Visual column */
+.story__visual-col {
+  position: relative;
+  min-height: 600px;
+}
+
+.story__scene {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.story__scene-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.story__scene-bg .story__scene-img {
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  filter: brightness(0.7) saturate(1.1);
+}
+
+.story__scene-fg {
+  inset: auto 0 0;
+  top: 40%;
+  z-index: 2;
+}
+
+.story__scene-fg-img {
+  width: 100%;
+  height: 140%;
+  object-fit: cover;
+  object-position: top;
+  filter: brightness(0.85);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 100%);
+}
+
+.story__scene-watermark {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 3;
+  opacity: 0.4;
+  animation: watermarkFloat 4s ease-in-out infinite;
+}
+
+.story__watermark-bird {
+  width: 60px;
+  height: 60px;
+}
+
+@keyframes watermarkFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .story__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .story__text-col { position: static; }
+  .story__visual-col { order: -1; }
+  .story__scene { height: 320px; }
+}

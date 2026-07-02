@@ -1,0 +1,286 @@
+.find-us {
+  background: linear-gradient(180deg, var(--color-dusk) 0%, var(--color-espresso-dark) 100%);
+  padding: var(--section-padding) 0;
+}
+
+.find-us__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.find-us__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--color-cream);
+  margin-top: 0.75rem;
+  line-height: 1.1;
+}
+
+.find-us__title-em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.find-us__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* Map column */
+.find-us__map-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.find-us__map-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(200,151,58,0.15);
+}
+
+.map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.find-us__directions-btn {
+  display: block;
+  text-align: center;
+  padding: 1rem;
+  background: var(--color-gold);
+  color: var(--color-espresso);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background 0.2s ease;
+}
+
+.find-us__directions-btn:hover {
+  background: var(--color-amber);
+}
+
+/* Popular times */
+.popular-times {
+  background: rgba(45, 25, 10, 0.5);
+  border-radius: 16px;
+  border: 1px solid rgba(200,151,58,0.1);
+  padding: 1.5rem;
+}
+
+.popular-times__title {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(245,230,200,0.5);
+  margin-bottom: 1rem;
+}
+
+.popular-times__chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 60px;
+}
+
+.popular-times__bar-wrap {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.popular-times__bar {
+  width: 100%;
+  background: rgba(200,151,58,0.35);
+  border-radius: 2px 2px 0 0;
+  transition: background 0.2s ease;
+  min-height: 2px;
+}
+
+.popular-times__bar--now {
+  background: var(--color-gold) !important;
+}
+
+.popular-times__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+}
+
+.popular-times__label {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  color: rgba(245,230,200,0.3);
+}
+
+/* Info column */
+.find-us__info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Status */
+.find-us__status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.find-us__status--open {
+  border-color: rgba(100,200,100,0.3);
+  background: rgba(100,200,100,0.06);
+  color: #88e088;
+}
+
+.find-us__status--closed {
+  border-color: rgba(200,100,100,0.3);
+  background: rgba(200,100,100,0.06);
+  color: #e08888;
+}
+
+.find-us__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.find-us__status--open .find-us__status-dot {
+  background: #5dd85d;
+  box-shadow: 0 0 8px #5dd85d;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+.find-us__status--closed .find-us__status-dot {
+  background: #e06060;
+}
+
+/* Detail rows */
+.find-us__detail {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.find-us__detail-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.find-us__detail-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(245,230,200,0.4);
+  margin-bottom: 0.3rem;
+}
+
+.find-us__detail-value {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-cream);
+  font-style: normal;
+  line-height: 1.4;
+}
+
+.find-us__phone {
+  color: var(--color-gold);
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.find-us__phone:hover { opacity: 0.8; }
+
+/* Hours table */
+.find-us__hours-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-cream);
+  margin-bottom: 1rem;
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hours-table__row {
+  border-bottom: 1px solid rgba(200,151,58,0.08);
+}
+
+.hours-table__row--today {
+  background: rgba(200,151,58,0.08);
+  border-radius: 8px;
+}
+
+.hours-table__day {
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: rgba(245,230,200,0.7);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hours-table__row--today .hours-table__day {
+  color: var(--color-cream);
+  font-weight: 500;
+}
+
+.hours-table__today-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--color-gold);
+  color: var(--color-espresso);
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+}
+
+.hours-table__quiet-badge {
+  font-size: 0.6rem;
+  color: rgba(245,230,200,0.45);
+  font-style: italic;
+}
+
+.hours-table__time {
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: rgba(245,230,200,0.6);
+  text-align: right;
+}
+
+.hours-table__row--today .hours-table__time {
+  color: var(--color-gold);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .find-us__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}

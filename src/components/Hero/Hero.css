@@ -1,0 +1,248 @@
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+/* Background */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.1) brightness(0.6);
+  transform: scale(1.05);
+}
+
+.hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 5, 0, 0.55);
+}
+
+.hero__bg-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(200, 151, 58, 0.12) 0%, transparent 60%),
+    linear-gradient(to bottom, rgba(13, 5, 0, 0.2) 0%, rgba(13, 5, 0, 0.7) 100%);
+}
+
+/* Three.js Canvas */
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Content */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8rem var(--container-pad) 5rem;
+  max-width: 900px;
+  gap: 1.5rem;
+}
+
+/* Hummingbird */
+.hero__bird-wrap {
+  margin-bottom: -1rem;
+}
+
+.hero__hummingbird {
+  width: 120px;
+  height: 108px;
+  filter: drop-shadow(0 0 30px rgba(200, 151, 58, 0.5));
+}
+
+/* Wing animations */
+.h-wing-l {
+  transform-origin: 65px 68px;
+  animation: heroWingL 0.22s ease-in-out infinite alternate;
+}
+
+.h-wing-r {
+  transform-origin: 135px 68px;
+  animation: heroWingR 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes heroWingL {
+  from { transform: scaleY(1) rotate(-5deg); }
+  to   { transform: scaleY(0.2) rotate(15deg); }
+}
+
+@keyframes heroWingR {
+  from { transform: scaleY(1) rotate(5deg); }
+  to   { transform: scaleY(0.2) rotate(-15deg); }
+}
+
+/* Title */
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 400;
+  color: var(--color-cream-soft);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  perspective: 800px;
+  text-shadow: 0 2px 30px rgba(0,0,0,0.5);
+}
+
+.hero__letter {
+  display: inline-block;
+}
+
+/* Subtitle */
+.hero__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 300;
+  color: rgba(245, 230, 200, 0.8);
+  max-width: 600px;
+  line-height: 1.65;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.6);
+}
+
+/* Trust badge */
+.hero__trust {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero__stars {
+  display: flex;
+  gap: 0.1rem;
+}
+
+.hero__star {
+  font-size: 1.1rem;
+  color: var(--color-gold);
+  animation: starShimmer 2s ease-in-out infinite;
+}
+
+@keyframes starShimmer {
+  0%, 100% { opacity: 1; text-shadow: 0 0 4px rgba(200,151,58,0.3); }
+  50% { opacity: 0.7; text-shadow: 0 0 12px rgba(200,151,58,0.8); }
+}
+
+.hero__trust-text {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: rgba(245, 230, 200, 0.75);
+  letter-spacing: 0.04em;
+}
+
+.hero__trust-text strong {
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+/* CTA Buttons */
+.hero__ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 2.2rem;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: box-shadow 0.3s ease;
+  white-space: nowrap;
+}
+
+.hero__btn--primary {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+.hero__btn--primary:hover {
+  box-shadow: 0 8px 30px rgba(200, 151, 58, 0.5);
+}
+
+.hero__btn--secondary {
+  background: transparent;
+  color: var(--color-cream);
+  border: 1px solid rgba(245, 230, 200, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.hero__btn--secondary:hover {
+  border-color: rgba(245, 230, 200, 0.7);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* Scroll Cue */
+.hero__scroll-cue {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero__scroll-bird {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.hero__scroll-arrow {
+  font-size: 1.2rem;
+  color: var(--color-gold);
+  opacity: 0.7;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.hero__scroll-label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(245, 230, 200, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .hero__hummingbird { width: 80px; height: 72px; }
+  .hero__ctas { flex-direction: column; align-items: center; }
+  .hero__btn { width: 100%; max-width: 280px; justify-content: center; }
+}

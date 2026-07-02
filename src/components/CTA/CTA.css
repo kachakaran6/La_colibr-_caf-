@@ -1,0 +1,244 @@
+.cta {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.cta__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cta__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.4) saturate(0.8);
+  transform: scale(1.05);
+}
+
+.cta__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(200,151,58,0.15) 0%, transparent 60%),
+    linear-gradient(to top, rgba(13,5,0,0.8) 0%, rgba(13,5,0,0.4) 100%);
+}
+
+/* Hummingbird */
+.cta__bird {
+  position: absolute;
+  top: 15%;
+  right: 8%;
+  z-index: 2;
+  filter: drop-shadow(0 0 40px rgba(200,151,58,0.4));
+}
+
+.cta__hummingbird {
+  width: 120px;
+  height: 105px;
+}
+
+.cta-wing-l {
+  transform-origin: 55px 55px;
+  animation: ctaWingL 0.2s ease-in-out infinite alternate;
+}
+
+.cta-wing-r {
+  transform-origin: 105px 55px;
+  animation: ctaWingR 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes ctaWingL {
+  from { transform: scaleY(1) rotate(-8deg); }
+  to   { transform: scaleY(0.2) rotate(18deg); }
+}
+
+@keyframes ctaWingR {
+  from { transform: scaleY(1) rotate(8deg); }
+  to   { transform: scaleY(0.2) rotate(-18deg); }
+}
+
+/* Content */
+.cta .container {
+  position: relative;
+  z-index: 2;
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+
+.cta__content {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.cta__eyebrow {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 400;
+  color: var(--color-cream-soft);
+  line-height: 1.05;
+  text-shadow: 0 2px 30px rgba(0,0,0,0.5);
+}
+
+.cta__title-em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.cta__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  color: rgba(245,230,200,0.65);
+  margin-top: 1rem;
+}
+
+/* Buttons */
+.cta__buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: box-shadow 0.3s ease;
+}
+
+.cta__btn--primary {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+.cta__btn--primary:hover {
+  box-shadow: 0 8px 30px rgba(200,151,58,0.5);
+}
+
+.cta__btn--secondary {
+  background: rgba(255,255,255,0.08);
+  color: var(--color-cream);
+  border: 1px solid rgba(245,230,200,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cta__btn--secondary:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(245,230,200,0.6);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.cta__btn-icon {
+  font-size: 1.1rem;
+}
+
+/* Email */
+.cta__email {
+  max-width: 420px;
+}
+
+.cta__email-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: rgba(245,230,200,0.6);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.cta__email-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cta__email-input {
+  flex: 1;
+  padding: 0.75rem 1.2rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(245,230,200,0.25);
+  border-radius: 100px;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.cta__email-input::placeholder { color: rgba(245,230,200,0.35); }
+.cta__email-input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  background: rgba(255,255,255,0.1);
+}
+
+.cta__email-submit {
+  padding: 0.75rem 1.4rem;
+  background: var(--color-gold);
+  color: var(--color-espresso);
+  border: none;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta__email-submit:hover {
+  background: var(--color-amber);
+  box-shadow: 0 4px 15px rgba(200,151,58,0.4);
+}
+
+.cta__email-success {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: rgba(200,151,58,0.1);
+  border: 1px solid rgba(200,151,58,0.25);
+  border-radius: 12px;
+}
+
+.cta__email-success-bird {
+  font-size: 1.5rem;
+  animation: birdWiggle 0.5s ease-out;
+}
+
+@keyframes birdWiggle {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-10px) rotate(-10deg); }
+  50% { transform: translateX(10px) rotate(5deg); }
+  75% { transform: translateX(-5px) rotate(-3deg); }
+  100% { transform: translateX(0); }
+}
+
+.cta__email-success p {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: rgba(245,230,200,0.85);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .cta__bird { display: none; }
+  .cta__buttons { flex-direction: column; }
+  .cta__btn { justify-content: center; }
+}
